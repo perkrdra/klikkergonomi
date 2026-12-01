@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Teknisk informasjon om Klikkergonomi for IT- og sikkerhetsansvarlige."><title>Klikkergonomi for IT-avdelingen</title><link rel="stylesheet" href="public/style.css?v=3"></head>
+<body><header><a class="brand" href="./">+ klikkergonomi</a><nav aria-label="Hovedmeny"><a href="personvern.html">Personvern</a><a class="nav-button" href="./">Forsiden</a></nav></header>
+<main class="doc section">
+<p class="eyebrow">FOR IT- OG SIKKERHETSANSVARLIGE</p>
+<h1 class="doc-title">Klikkergonomi på én side.</h1>
+<p class="lead">Appen teller museklikk og hvor langt musepekeren beveger seg, og viser brukeren hvilke programmer som krever flest klikk. Den leser aldri tastaturet, sender ingenting over nettet og trenger ikke administratorrettigheter.</p>
+
+<h2>Kort oppsummert</h2>
+<table class="facts">
+<tr><th>Distribusjon</th><td>Microsoft Store (MSIX, signert av Microsoft). Kan rulles ut med Intune eller winget.</td></tr>
+<tr><th>Installasjon</th><td>Per bruker. Ingen administratorrettigheter, ingen drivere, ingen tjenester. Avinstalleres helt og rent.</td></tr>
+<tr><th>Nettverk</th><td>Ingen. Ingen telemetri, ingen oppdateringssjekk, ingen konto. Oppdateringer kommer via Microsoft Store.</td></tr>
+<tr><th>Tastatur</th><td>Leses aldri.</td></tr>
+<tr><th>Mus</th><td>Windows Raw Input (<code>RegisterRawInputDevices</code>), kun HID-klassen mus (usage page 0x01, usage 0x02). Ingen globale hooks (<code>SetWindowsHookEx</code>), ingen DLL-injeksjon.</td></tr>
+<tr><th>Det som lagres</th><td>Per dag: antall klikk, avstand musepekeren har beveget seg, og antall klikk per programnavn (prosessnavn, f.eks. «Excel»).</td></tr>
+<tr><th>Det som ikke lagres</th><td>Tastetrykk, vindustitler, dokumentinnhold, nettadresser, skjermbilder eller hva brukeren klikker på.</td></tr>
+<tr><th>Lagring</th><td>Lokalt i brukerens egen appmappe (isolert av MSIX). Brukeren kan slette alt fra appens meny.</td></tr>
+<tr><th>Rettigheter</th><td><code>runFullTrust</code>, som alle klassiske skrivebordsapper i Microsoft Store må ha. Ingen internett-rettighet.</td></tr>
+<tr><th>Plattform</th><td>Windows 10 (1809) eller nyere, 64-bit. Bruker .NET Framework 4.8, som er innebygd i Windows.</td></tr>
+<tr><th>Oppstart</th><td>Starter med Windows. Brukeren kan slå det av under Innstillinger → Apper → Oppstart.</td></tr>
+<tr><th>Kildekode</th><td>Åpen: <a href="https://github.com/perkrdra/klikkergonomi/tree/main/app">github.com/perkrdra/klikkergonomi</a>. Hele appen er én C#-fil.</td></tr>
+</table>
+
+<h2>Hvorfor Raw Input og ikke en musekrok?</h2>
+<p>Globale hooks er den samme teknikken som brukes av keyloggere, og sikkerhetsverktøy reagerer ofte på dem. Raw Input er Windows' vanlige måte for programmer å lese mus på. Den gir appen bare museknapper og bevegelse, og ingen tilgang til andre programmer.</p>
+
+<h2>Utrulling</h2>
+<p>Appen hentes fra Microsoft Store og kan godkjennes og rulles ut via Intune som «Microsoft Store app (new)» eller med winget. Store-ID publiseres her når appen er godkjent av Microsoft.</p>
+</main>
+<footer><a class="brand" href="./">+ klikkergonomi</a><p>Spørsmål fra IT? Opprett en sak på <a href="https://github.com/perkrdra/klikkergonomi/issues">GitHub</a>.</p></footer>
+</body></html>

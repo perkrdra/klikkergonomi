@@ -48,6 +48,17 @@ h3{font-size:22px;font-weight:600;letter-spacing:-.5px;margin:10px 0 8px}
 .tips .grid article{border-color:#7e9d3d}
 footer{padding:35px 6%;display:flex;gap:40px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 footer p{max-width:620px;margin:0}
+.doc{max-width:860px}
+.doc-title{font-size:clamp(40px,5vw,64px);margin-bottom:20px}
+.doc h2{font-size:28px;letter-spacing:-.5px;margin:50px 0 14px}
+.doc p{max-width:720px}
+.lead{font-size:20px;color:#3d4d45}
+.facts{width:100%;border-collapse:collapse;font-size:15px}
+.facts th,.facts td{text-align:left;vertical-align:top;padding:12px 0;border-top:1px solid var(--line)}
+.facts th{width:30%;padding-right:20px}
+code{font-size:.9em;background:#e3e7da;padding:1px 5px;border-radius:4px}
+.it-link{font-weight:700}
+footer a{color:inherit}
 :focus-visible{outline:3px solid #7b963f;outline-offset:4px}
 @media(max-width:750px){
 header{padding:18px 6%}.brand{font-size:20px}nav{gap:14px}nav>a:not(.nav-button){display:none}

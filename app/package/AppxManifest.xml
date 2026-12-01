@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MSIX manifest for Microsoft Store. package.ps1 fills in the identity values from Partner Center. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap desktop rescap">
+  <Identity Name="{IDENTITY_NAME}" Publisher="{PUBLISHER}" Version="{VERSION}" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Klikkergonomi</DisplayName>
+    <PublisherDisplayName>{PUBLISHER_DISPLAY_NAME}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Teller museklikk og musebevegelse gjennom arbeidsdagen.</Description>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="nb-NO" />
+  </Resources>
+  <Applications>
+    <Application Id="Klikkergonomi" Executable="Klikkergonomi.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Klikkergonomi" Description="Teller museklikk og musebevegelse gjennom arbeidsdagen."
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Starts with Windows after first launch. The user can turn it off in Settings > Apps > Startup. -->
+        <desktop:Extension Category="windows.startupTask" Executable="Klikkergonomi.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="KlikkergonomiStartup" Enabled="true" DisplayName="Klikkergonomi" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <!-- runFullTrust is required for every classic desktop app in the Store. No internet capability is declared or used. -->
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

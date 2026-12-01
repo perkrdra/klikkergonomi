@@ -12,18 +12,23 @@ Nettsidens filer ligger i `public/`. `cloudflare/worker.mjs` leverer de tre file
 
 Cloudflare Worker: `klikkergonomi`. Produksjonsadresse: https://klikkergonomi.perkrdra.workers.dev. GitHub Actions-oppsettet er inkludert; automatisk publisering aktiveres når variablene og tokenet beskrevet nedenfor er lagt inn.
 
-## Demo
+## Windows-appen
 
-Demoen teller museknapptrykk og summerer avstand mellom musepekerens posisjoner i målefeltet. Den starter bare ved aktiv handling og sender eller lagrer ingen data. Avstand er CSS-skjermpiksler, ikke meter. Berøring teller ikke som museaktivitet.
+Kildekoden ligger i `app/Klikkergonomi.cs`, én C#-fil for .NET Framework 4.8 (innebygd i Windows).
 
-## Windows-app (planlagt)
+- Teller museklikk, hvor langt musepekeren beveger seg (i meter) og klikk per program.
+- Minner om pause etter 50 minutter med sammenhengende musebruk.
+- Leser musen med Windows Raw Input. Ingen hooks, ingen tastatur, ingen nettverk.
+- Lagrer bare lokalt, én liten tekstfil per dag. Brukeren kan slette alt fra menyen.
 
-En separat app må bruke Windows-input for å måle på tvers av programmer. Fysisk avstand må anslås fra rå musedata med brukerens kalibrering; skjermpiksler gir ikke fysisk museavstand. Daglige summer, start/pause, datolagring lokalt og tydelig sletting bør inngå i første versjon. Appen er foreløpig ikke implementert. Nettsiden har derfor ingen nedlastingsknapp.
+Bygg exe: `./app/build.ps1`. Bygg Store-pakke (MSIX): `./app/package.ps1`, som krever Windows SDK.
+GitHub Actions (`.github/workflows/app.yml`) bygger MSIX-pakken ved hver endring i `app/`.
 
-## Programoversikt
+Til Microsoft Store: legg Partner Center-verdiene under Product identity inn som repo-variablene
+`MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` og `MSIX_PUBLISHER_DISPLAY_NAME`, og last opp pakken fra Actions.
+Personvernerklæring: https://klikkergonomi.no/personvern.html. Teknisk side for IT: https://klikkergonomi.no/it.html.
 
-Nettsiden viser en sorterbar illustrasjon med fiktive klikk- og metertall per program. Reell Windows-registrering per aktivt program er planlagt, ikke implementert. Aktivitet er ingen helsescore. Helseinnholdet lenker til HSE og OSHA og beskriver mulige belastningsplager og generelle tiltak uten behandlingsløfter.
-
+Usignerte exe-filer kan bli stoppet av Windows (Smart App Control). Store-pakken signeres av Microsoft.
 ## Kontroll og automatisk publisering
 
 Kjør `npm test` med Node.js 22 eller nyere. Ingen npm-installasjon er nødvendig.
