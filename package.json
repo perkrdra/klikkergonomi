@@ -2,6 +2,6 @@
   "name": "klikkergonomi",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test", "deploy": "node scripts/deploy.mjs" },
+  "scripts": { "build:pages": "node scripts/build-pages.mjs", "test": "node --test", "deploy": "node scripts/deploy.mjs" },
   "engines": { "node": ">=22" }
 }

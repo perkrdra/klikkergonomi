@@ -51,3 +51,9 @@ test('Worker serves assets and handles HEAD, missing paths and unsupported metho
   assert.equal(worker.fetch(new Request('https://example.com/missing')).status,404);
   assert.equal(worker.fetch(new Request('https://example.com/',{method:'POST'})).status,405);
 });
+
+// GitHub Pages serves main:/ while editable assets remain in public/.
+test('GitHub Pages entry matches the editable page and uses correct asset paths',()=>{
+  const expected=read('public/index.html').replace('href="style.css"','href="public/style.css"').replace('src="app.js"','src="public/app.js"');
+  assert.equal(read('index.html'),expected,'Run npm run build:pages after changing public/index.html');
+});

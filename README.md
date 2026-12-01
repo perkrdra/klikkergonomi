@@ -37,3 +37,10 @@ Automatisk publisering krever følgende i GitHub → Settings → Secrets and va
 - Variabel `CLOUDFLARE_DEPLOY_ENABLED`: sett til `true` når tokenet er lagt inn.
 
 Inntil dette er satt opp, kjører kontrollene, mens publisering hoppes over. Tokenet skal aldri legges i kode eller sendes i chat. Workflowen endrer ikke DNS eller domenekoblinger.
+
+## GitHub Pages og eget domene
+
+GitHub Pages publiserer fra `main` → `/`, med custom domain `klikkergonomi.no`.
+Rotfilen `index.html` genereres fra `public/index.html` med `npm run build:pages` og sjekkes inn. Kjør dette etter endringer i HTML. `npm test` kontrollerer at filene er synkronisert. `.nojekyll` gjør at Pages leverer filene direkte.
+
+Domenet bruker fire A-poster til GitHub Pages og `www` → `perkrdra.github.io`, alle DNS only. Den eksisterende Cloudflare Worker-adressen er et separat alternativ; Cloudflare-publisering oppdaterer ikke GitHub Pages.
