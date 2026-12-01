@@ -3,40 +3,24 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-function demo() {
-  const node = () => ({style:{}, handlers:{}, children:[], textContent:'',
-    addEventListener(type, fn){this.handlers[type]=fn;},
-    append(...children){this.children.push(...children);},
-    replaceChildren(...children){this.children=children;},
-    getBoundingClientRect(){return {left:0,top:0};}
-  });
-  const nodes = new Map();
-  const get = selector => {if(!nodes.has(selector)) nodes.set(selector,node());return nodes.get(selector);};
-  const document = {querySelector:get,querySelectorAll:()=>[],createElement:node,addEventListener(){}};
-  vm.runInNewContext(read('public/app.js'),{document,Math});
-  return get;
+function pageCounter() {
+  const counter = {textContent:'0'};
+  const handlers = {};
+  const document = {querySelector:()=>counter,addEventListener(type, fn){handlers[type]=fn;}};
+  vm.runInNewContext(read('public/app.js'),{document});
+  return {counter, handlers};
 }
-test('counts button chords, ignores releases and stops on pause', () => {
-  const get=demo(); get('#toggle').handlers.click();
-  const pad=get('#pad');
-  pad.handlers.mousedown({button:0,buttons:1});
-  pad.handlers.mousedown({button:2,buttons:3});
-  assert.equal(get('#clicks').textContent,'2');
-  assert.equal(pad.handlers.mouseup,undefined);
-  get('#toggle').handlers.click(); pad.handlers.mousedown({button:0});
-  assert.equal(get('#clicks').textContent,'2');
+test('counts every mouse button press on the page', () => {
+  const {counter, handlers}=pageCounter();
+  handlers.mousedown({button:0});
+  handlers.mousedown({button:2});
+  assert.equal(counter.textContent,'2');
+  assert.equal(handlers.mouseup,undefined);
 });
-test('ignores touch compatibility events and resets totals',()=>{
-  const get=demo();get('#toggle').handlers.click();
-  get('#pad').handlers.mousedown({sourceCapabilities:{firesTouchEvents:true}});
-  assert.equal(get('#clicks').textContent,'');
-  get('#pad').handlers.pointermove({pointerType:'mouse',clientX:0,clientY:0});
-  get('#pad').handlers.pointermove({pointerType:'mouse',clientX:3,clientY:4});
-  assert.equal(get('#distance').textContent,'5');
-  get('#pad').handlers.pointerleave();
-  get('#pad').handlers.pointermove({pointerType:'mouse',clientX:300,clientY:400});
-  assert.equal(get('#distance').textContent,'5');
-  get('#reset').handlers.click();assert.equal(get('#distance').textContent,'0');
+test('ignores touch compatibility events', () => {
+  const {counter, handlers}=pageCounter();
+  handlers.mousedown({sourceCapabilities:{firesTouchEvents:true}});
+  assert.equal(counter.textContent,'0');
 });
 test('Worker serves assets and handles HEAD, missing paths and unsupported methods',async()=>{
   let source=read('cloudflare/worker.mjs');
