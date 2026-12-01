@@ -26,7 +26,12 @@ pad.addEventListener('pointermove', event => {
   render();
 });
 pad.addEventListener('pointerleave', () => { previous = null; dot.style.display = 'none'; });
-pad.addEventListener('pointerdown', event => { if (running && event.pointerType === 'mouse') { clicks++; render(); } });
+// mousedown fires for every button press, including chords (left held + right).
+// Touch-generated compatibility mouse events are excluded.
+pad.addEventListener('mousedown', event => {
+  if (!running || event.sourceCapabilities?.firesTouchEvents) return;
+  clicks++; render();
+});
 document.addEventListener('visibilitychange', () => { previous = null; });
 
 // Illustrative data only. No applications or activity are detected by this page.

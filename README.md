@@ -4,7 +4,7 @@ Norsk nettside om musevaner og en planlagt Windows-app. Ingen rammeverk eller av
 
 ## Lokalt
 
-Kjør `python3 -m http.server 8000 --directory public` og åpne http://localhost:8000.
+Kjør `python3 -m http.server 3000 --directory public` og åpne http://localhost:3000.
 
 ## Hosting
 
@@ -23,3 +23,17 @@ En separat app må bruke Windows-input for å måle på tvers av programmer. Fys
 ## Programoversikt
 
 Nettsiden viser en sorterbar illustrasjon med fiktive klikk- og metertall per program. Reell Windows-registrering per aktivt program er planlagt, ikke implementert. Aktivitet er ingen helsescore. Helseinnholdet lenker til HSE og OSHA og beskriver mulige belastningsplager og generelle tiltak uten behandlingsløfter.
+
+## Kontroll og automatisk publisering
+
+Kjør `npm test` med Node.js 22 eller nyere. Ingen npm-installasjon er nødvendig.
+GitHub Actions kjører kontrollene ved pull requests og endringer på `main`.
+Etter bestått kontroll kan hovedgrenen publiseres med `scripts/deploy.mjs`.
+
+Automatisk publisering krever følgende i GitHub → Settings → Secrets and variables → Actions:
+
+- Variabel `CLOUDFLARE_ACCOUNT_ID`: Cloudflare-kontoens ID.
+- Hemmelighet `CLOUDFLARE_API_TOKEN`: et token med Workers Scripts Write for riktig konto.
+- Variabel `CLOUDFLARE_DEPLOY_ENABLED`: sett til `true` når tokenet er lagt inn.
+
+Inntil dette er satt opp, kjører kontrollene, mens publisering hoppes over. Tokenet skal aldri legges i kode eller sendes i chat. Workflowen endrer ikke DNS eller domenekoblinger.
