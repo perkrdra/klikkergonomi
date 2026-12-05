@@ -47,6 +47,19 @@ h3{font-size:21px;font-weight:600;letter-spacing:-.3px;margin:10px 0 8px}
 .soon{font-size:15px;color:var(--muted)}
 .soon a{font-weight:700;color:var(--accent-deep)}
 .tips{background:var(--sage);border-radius:32px}
+.problem .lead-text{font-size:19px;max-width:760px;margin:-10px 0 50px;color:var(--muted)}
+.sub{font-size:24px;margin:0 0 22px}
+.patterns{list-style:none;margin:0 0 60px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.patterns li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px;color:var(--muted)}
+.patterns strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.devs{background:var(--sage);border-radius:32px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two-col>div{background:var(--card);border-radius:20px;padding:28px 30px}
+.two-col h3{margin-top:0}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{position:relative;padding:9px 0 9px 30px;border-top:1px solid var(--line);font-size:15px}
+.checks li:first-child{border-top:0}
+.checks li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--sage-deep);border-bottom:2px solid var(--sage-deep);transform:rotate(-45deg)}
 footer{padding:40px 6%;display:flex;gap:40px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
 footer p{max-width:620px;margin:0}
 .doc{max-width:860px}
@@ -70,6 +83,9 @@ h1{letter-spacing:-1.5px}
 .why,.tips{border-radius:24px}
 .live{border-radius:20px}
 .grid{grid-template-columns:1fr;gap:16px}
+.patterns,.two-col{grid-template-columns:1fr}
+.devs{border-radius:24px}
+.two-col>div{padding:22px}
 .facts th,.facts td{display:block;width:auto}
 .facts td{border-top:0;padding-top:0}
 footer{flex-direction:column;align-items:flex-start;gap:15px}
