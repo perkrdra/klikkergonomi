@@ -40,21 +40,22 @@ h3{font-size:21px;font-weight:600;letter-spacing:-.3px;margin:10px 0 8px}
 .grid article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 26px}
 .grid p{margin:0;color:var(--muted)}
 .num{font-size:12px;letter-spacing:1px;font-weight:700;color:var(--sage-deep)}
-.why{background:var(--sage);border-radius:32px;margin:60px 0 0}
-.why .grid article,.tips .grid article{border-color:transparent}
+.tinted{background:var(--sage);border-radius:32px}
+.why{margin:60px 0 0}
+.tinted .grid article{border-color:transparent}
+.ethos .grid a{color:var(--accent-deep);font-weight:600}
 .note{margin:40px 0 0;padding:18px 22px;border-radius:16px;background:var(--card);border-left:4px solid var(--sage-deep);font-size:15px}
 .promise{margin:50px 0 0;font-size:19px;max-width:700px}
 .soon{font-size:15px;color:var(--muted)}
 .soon a{font-weight:700;color:var(--accent-deep)}
-.tips{background:var(--sage);border-radius:32px}
+.closing{margin:60px 0 0;font-size:clamp(22px,2.4vw,30px);line-height:1.35;letter-spacing:-.4px;font-weight:600;max-width:820px}
 .problem .lead-text{font-size:19px;max-width:760px;margin:-10px 0 50px;color:var(--muted)}
 .sub{font-size:24px;margin:0 0 22px}
 .patterns{list-style:none;margin:0 0 60px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .patterns li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-size:15px;color:var(--muted)}
 .patterns strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
-.devs{background:var(--sage);border-radius:32px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.two-col>div{background:var(--card);border-radius:20px;padding:28px 30px}
+.two-col>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 30px}
 .two-col h3{margin-top:0}
 .checks{list-style:none;margin:0;padding:0}
 .checks li{position:relative;padding:9px 0 9px 30px;border-top:1px solid var(--line);font-size:15px}
@@ -80,11 +81,10 @@ header{padding:18px 6%}.brand{font-size:20px}nav{gap:14px}nav>a:not(.nav-button)
 .hero{grid-template-columns:1fr;gap:40px;padding:40px 6%}
 h1{letter-spacing:-1.5px}
 .section{padding:56px 6%}
-.why,.tips{border-radius:24px}
 .live{border-radius:20px}
 .grid{grid-template-columns:1fr;gap:16px}
 .patterns,.two-col{grid-template-columns:1fr}
-.devs{border-radius:24px}
+.tinted{border-radius:24px}
 .two-col>div{padding:22px}
 .facts th,.facts td{display:block;width:auto}
 .facts td{border-top:0;padding-top:0}
