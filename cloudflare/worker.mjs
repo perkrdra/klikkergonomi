@@ -1,11 +1,13 @@
 import html from './index.html';
 import css from './style.css';
 import js from './app.js';
+import icon from './favicon.svg';
 const files = new Map([
   ['/', [html, 'text/html; charset=utf-8']],
   ['/index.html', [html, 'text/html; charset=utf-8']],
   ['/style.css', [css, 'text/css; charset=utf-8']],
   ['/app.js', [js, 'application/javascript; charset=utf-8']],
+  ['/favicon.svg', [icon, 'image/svg+xml; charset=utf-8']],
 ]);
 export default {
   fetch(request) {

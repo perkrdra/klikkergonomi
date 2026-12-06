@@ -8,7 +8,7 @@ const metadata = JSON.parse(await readFile(new URL('cloudflare/metadata.json', r
 const form = new FormData();
 form.append('metadata', new Blob([JSON.stringify(metadata)], {type: 'application/json'}));
 form.append('worker.mjs', new Blob([await readFile(new URL('cloudflare/worker.mjs', root))], {type:'application/javascript+module'}), 'worker.mjs');
-for (const name of ['index.html', 'style.css', 'app.js']) {
+for (const name of ['index.html', 'style.css', 'app.js', 'favicon.svg']) {
   form.append(name, new Blob([await readFile(new URL(`public/${name}`, root))], {type:'text/plain'}), name);
 }
 const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/workers/scripts/klikkergonomi`, {

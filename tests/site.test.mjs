@@ -36,11 +36,11 @@ test('ignores touch compatibility events', () => {
 });
 test('Worker serves assets and handles HEAD, missing paths and unsupported methods',async()=>{
   let source=read('cloudflare/worker.mjs');
-  for(const [name,file] of [['html','index.html'],['css','style.css'],['js','app.js']]) {
+  for(const [name,file] of [['html','index.html'],['css','style.css'],['js','app.js'],['icon','favicon.svg']]) {
     source=source.replace(`import ${name} from './${file}';`,`const ${name} = ${JSON.stringify(read(`public/${file}`))};`);
   }
   const {default:worker}=await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
-  for(const [path,type] of [['/','text/html'],['/style.css','text/css'],['/app.js','application/javascript']]){
+  for(const [path,type] of [['/','text/html'],['/style.css','text/css'],['/app.js','application/javascript'],['/favicon.svg','image/svg+xml']]){
     const response=worker.fetch(new Request(`https://example.com${path}`));assert.equal(response.status,200);assert.ok(response.headers.get('content-type').startsWith(type));assert.ok((await response.text()).length>100);
   }
   assert.equal(await worker.fetch(new Request('https://example.com/',{method:'HEAD'})).text(),'');
@@ -50,6 +50,6 @@ test('Worker serves assets and handles HEAD, missing paths and unsupported metho
 
 // GitHub Pages serves main:/ while editable assets remain in public/.
 test('GitHub Pages entry matches the editable page and uses correct asset paths',()=>{
-  const expected=read('public/index.html').replace('href="style.css','href="public/style.css').replace('src="app.js','src="public/app.js');
+  const expected=read('public/index.html').replace('href="style.css','href="public/style.css').replace('src="app.js','src="public/app.js').replace('href="favicon.svg','href="public/favicon.svg').replace('href="apple-touch-icon.png','href="public/apple-touch-icon.png');
   assert.equal(read('index.html'),expected,'Run npm run build:pages after changing public/index.html');
 });
