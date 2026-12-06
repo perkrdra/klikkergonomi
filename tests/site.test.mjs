@@ -5,10 +5,13 @@ import vm from 'node:vm';
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 function pageCounter() {
   const counter = {textContent:'0'};
+  const scroll = {textContent:'0 cm'};
   const handlers = {};
-  const document = {querySelector:()=>counter,addEventListener(type, fn){handlers[type]=fn;}};
-  vm.runInNewContext(read('public/app.js'),{document});
-  return {counter, handlers};
+  const windowHandlers = {};
+  const document = {querySelector:sel=>sel==='#page-scroll'?scroll:counter,addEventListener(type, fn){handlers[type]=fn;}};
+  const window = {scrollY:0,addEventListener(type, fn){windowHandlers[type]=fn;}};
+  vm.runInNewContext(read('public/app.js'),{document,window});
+  return {counter, scroll, handlers, windowHandlers, window};
 }
 test('counts every mouse button press on the page', () => {
   const {counter, handlers}=pageCounter();
@@ -16,6 +19,15 @@ test('counts every mouse button press on the page', () => {
   handlers.mousedown({button:2});
   assert.equal(counter.textContent,'2');
   assert.equal(handlers.mouseup,undefined);
+});
+test('adds up scroll distance in both directions and shows it in cm or m', () => {
+  const {scroll, windowHandlers, window}=pageCounter();
+  window.scrollY=960; windowHandlers.scroll();
+  assert.equal(scroll.textContent,'25 cm');
+  window.scrollY=0; windowHandlers.scroll();
+  assert.equal(scroll.textContent,'51 cm');
+  window.scrollY=3000; windowHandlers.scroll();
+  assert.equal(scroll.textContent,'1,3 m');
 });
 test('ignores touch compatibility events', () => {
   const {counter, handlers}=pageCounter();
