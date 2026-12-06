@@ -6,18 +6,21 @@ const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8'
 function pageCounter() {
   const counter = {textContent:'0'};
   const scroll = {textContent:'0 cm'};
+  const move = {textContent:'0 cm'};
+  const unit = {textContent:'ganger'};
   const handlers = {};
   const windowHandlers = {};
-  const document = {querySelector:sel=>sel==='#page-scroll'?scroll:counter,addEventListener(type, fn){handlers[type]=fn;}};
+  const document = {querySelector:sel=>sel==='#page-scroll'?scroll:sel==='#page-move'?move:sel==='#page-clicks-unit'?unit:counter,addEventListener(type, fn){handlers[type]=fn;}};
   const window = {scrollY:0,addEventListener(type, fn){windowHandlers[type]=fn;}};
   vm.runInNewContext(read('public/app.js'),{document,window});
-  return {counter, scroll, handlers, windowHandlers, window};
+  return {counter, unit, scroll, move, handlers, windowHandlers, window};
 }
 test('counts every mouse button press on the page', () => {
-  const {counter, handlers}=pageCounter();
+  const {counter, unit, handlers}=pageCounter();
   handlers.mousedown({button:0});
+  assert.equal(`${counter.textContent} ${unit.textContent}`,'1 gang');
   handlers.mousedown({button:2});
-  assert.equal(counter.textContent,'2');
+  assert.equal(`${counter.textContent} ${unit.textContent}`,'2 ganger');
   assert.equal(handlers.mouseup,undefined);
 });
 test('adds up scroll distance in both directions and shows it in cm or m', () => {
@@ -28,6 +31,17 @@ test('adds up scroll distance in both directions and shows it in cm or m', () =>
   assert.equal(scroll.textContent,'51 cm');
   window.scrollY=3000; windowHandlers.scroll();
   assert.equal(scroll.textContent,'1,3 m');
+});
+test('adds up mouse movement and skips the jump after the pointer leaves the page', () => {
+  const {move, handlers}=pageCounter();
+  handlers.mousemove({clientX:0,clientY:0});
+  handlers.mousemove({clientX:3000,clientY:4000});
+  assert.equal(move.textContent,'1,3 m');
+  handlers.mouseleave();
+  handlers.mousemove({clientX:0,clientY:0});
+  assert.equal(move.textContent,'1,3 m');
+  handlers.mousemove({sourceCapabilities:{firesTouchEvents:true},clientX:900,clientY:0});
+  assert.equal(move.textContent,'1,3 m');
 });
 test('ignores touch compatibility events', () => {
   const {counter, handlers}=pageCounter();
