@@ -68,7 +68,8 @@ p{margin:0 0 16px}
 .center{text-align:center}
 .center h2,.center .text{margin-left:auto;margin-right:auto}
 .center h2{max-width:900px}
-.stack span{display:block}
+.stack span,.lines span{display:block}
+.lines span:nth-child(2){color:var(--blue)}
 .stack span:nth-child(2){color:#3d5a78}
 .stack span:nth-child(3){color:var(--blue)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;max-width:1000px;margin:0 auto}
