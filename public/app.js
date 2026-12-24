@@ -1,7 +1,6 @@
 'use strict';
 // Counts mouse presses, mouse movement and scroll distance on this page only. Nothing is sent or stored.
 const counter = document.querySelector('#page-clicks');
-const unit = document.querySelector('#page-clicks-unit');
 const moved = document.querySelector('#page-move');
 const scrolled = document.querySelector('#page-scroll');
 
@@ -20,7 +19,6 @@ document.addEventListener('mousedown', event => {
   if (fromTouch(event)) return;
   clicks++;
   counter.textContent = clicks.toLocaleString('nb-NO');
-  unit.textContent = clicks === 1 ? 'gang' : 'ganger';
 });
 
 let movement = 0;

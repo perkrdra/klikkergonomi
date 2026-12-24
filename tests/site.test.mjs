@@ -7,20 +7,18 @@ function pageCounter() {
   const counter = {textContent:'0'};
   const scroll = {textContent:'0 cm'};
   const move = {textContent:'0 cm'};
-  const unit = {textContent:'ganger'};
   const handlers = {};
   const windowHandlers = {};
-  const document = {querySelector:sel=>sel==='#page-scroll'?scroll:sel==='#page-move'?move:sel==='#page-clicks-unit'?unit:counter,addEventListener(type, fn){handlers[type]=fn;}};
+  const document = {querySelector:sel=>sel==='#page-scroll'?scroll:sel==='#page-move'?move:counter,addEventListener(type, fn){handlers[type]=fn;}};
   const window = {scrollY:0,addEventListener(type, fn){windowHandlers[type]=fn;}};
   vm.runInNewContext(read('public/app.js'),{document,window});
-  return {counter, unit, scroll, move, handlers, windowHandlers, window};
+  return {counter, scroll, move, handlers, windowHandlers, window};
 }
 test('counts every mouse button press on the page', () => {
-  const {counter, unit, handlers}=pageCounter();
+  const {counter, handlers}=pageCounter();
   handlers.mousedown({button:0});
-  assert.equal(`${counter.textContent} ${unit.textContent}`,'1 gang');
   handlers.mousedown({button:2});
-  assert.equal(`${counter.textContent} ${unit.textContent}`,'2 ganger');
+  assert.equal(counter.textContent,'2');
   assert.equal(handlers.mouseup,undefined);
 });
 test('adds up scroll distance in both directions and shows it in cm or m', () => {
