@@ -16,10 +16,11 @@ a:hover{color:var(--blue-dark)}
 .skip:focus{top:12px}
 
 /* Topp og bunn */
-header{padding-top:22px;padding-bottom:22px;display:flex;justify-content:space-between;align-items:center}
+header{padding-top:34px;padding-bottom:34px;display:flex;justify-content:space-between;align-items:center;gap:24px}
 header a{color:var(--ink);text-decoration:none}
-.brand{font-family:var(--serif);font-size:23px;font-weight:560;letter-spacing:-.5px}
-nav{display:flex;gap:6px;font-size:16px;margin-right:-12px}
+.brand{display:inline-flex;align-items:center;min-height:44px;font-family:var(--serif);font-size:27px;font-weight:560;letter-spacing:-.6px;white-space:nowrap}
+.brand span{color:var(--blue);font-weight:400;margin-right:.3em}
+nav{display:flex;gap:20px;font-size:16.5px;margin-right:-12px}
 nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
 nav a:hover{color:var(--blue)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 40px;padding-top:0;padding-bottom:44px;font-size:15px;color:var(--muted)}
@@ -90,8 +91,10 @@ code{font-size:.88em;background:var(--mint);padding:1px 6px;border-radius:5px}
 
 @media(max-width:850px){
 body{font-size:17px}
-header{padding-top:14px;padding-bottom:14px}
-nav{font-size:15px;gap:0}nav a{padding:0 8px}nav a[href="#problemet"]{display:none}
+header{padding-top:20px;padding-bottom:20px}
+.brand{font-size:24px}
+nav{font-size:16px;gap:8px}
+nav a[href^="#"]:not([href="#appen"]){display:none}
 .hero{grid-template-columns:1fr;gap:44px;padding:40px 0 48px}
 .intro{font-size:18.5px;margin:22px 0 28px}
 .section{grid-template-columns:1fr;gap:20px;padding:52px 0}
