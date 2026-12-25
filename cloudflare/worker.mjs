@@ -2,12 +2,19 @@ import html from './index.html';
 import css from './style.css';
 import js from './app.js';
 import icon from './favicon.svg';
+// The fonts are uploaded as binary data modules and arrive here as ArrayBuffers.
+import fraunces from './fraunces.woff2';
+import frauncesItalic from './fraunces-italic.woff2';
+import figtree from './figtree.woff2';
 const files = new Map([
   ['/', [html, 'text/html; charset=utf-8']],
   ['/index.html', [html, 'text/html; charset=utf-8']],
   ['/style.css', [css, 'text/css; charset=utf-8']],
   ['/app.js', [js, 'application/javascript; charset=utf-8']],
   ['/favicon.svg', [icon, 'image/svg+xml; charset=utf-8']],
+  ['/fonts/fraunces.woff2', [fraunces, 'font/woff2']],
+  ['/fonts/fraunces-italic.woff2', [frauncesItalic, 'font/woff2']],
+  ['/fonts/figtree.woff2', [figtree, 'font/woff2']],
 ]);
 export default {
   fetch(request) {
