@@ -83,7 +83,6 @@ p{margin:0 0 16px;text-wrap:pretty}
 /* Toppen: tekst og ett kort med eksempel fra appen */
 .hero{display:grid;gap:40px;padding:32px 0 48px}
 .intro{font:var(--md-sys-typescale-title-large);letter-spacing:0;color:var(--md-sys-color-on-surface-variant);max-width:520px;margin:24px 0 32px}
-.hero .fine{margin:24px 0 0}
 /* Kort med ramme (outlined card) */
 .app-card{background:var(--md-sys-color-surface);border:1px solid var(--md-sys-color-outline-variant);border-radius:var(--md-sys-shape-corner-medium);padding:16px 16px 8px}
 .card-label{font:var(--md-sys-typescale-label-medium);letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant);margin:0 0 8px}
