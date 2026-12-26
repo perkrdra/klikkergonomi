@@ -52,7 +52,7 @@ test('Worker serves assets and handles HEAD, missing paths and unsupported metho
   for(const [name,file] of [['html','index.html'],['css','style.css'],['js','app.js'],['icon','favicon.svg']]) {
     source=source.replace(`import ${name} from './${file}';`,`const ${name} = ${JSON.stringify(read(`public/${file}`))};`);
   }
-  for(const name of ['fraunces','figtree']) {
+  for(const name of ['roboto']) {
     source=source.replace(new RegExp(`import ${name} from '[^']+';`),`const ${name} = new Uint8Array(200).buffer;`);
   }
   assert.ok(!/^import /m.test(source),'every asset import must be stubbed');
@@ -60,7 +60,7 @@ test('Worker serves assets and handles HEAD, missing paths and unsupported metho
   for(const [path,type] of [['/','text/html'],['/style.css','text/css'],['/app.js','application/javascript'],['/favicon.svg','image/svg+xml']]){
     const response=worker.fetch(new Request(`https://example.com${path}`));assert.equal(response.status,200);assert.ok(response.headers.get('content-type').startsWith(type));assert.ok((await response.text()).length>100);
   }
-  for(const name of ['fraunces','figtree']){
+  for(const name of ['roboto']){
     const response=worker.fetch(new Request(`https://example.com/fonts/${name}.woff2`));assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'font/woff2');assert.equal((await response.arrayBuffer()).byteLength,200);
     assert.ok(read('public/style.css').includes(`url(fonts/${name}.woff2)`));
   }

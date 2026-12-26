@@ -11,7 +11,7 @@ form.append('worker.mjs', new Blob([await readFile(new URL('cloudflare/worker.mj
 for (const name of ['index.html', 'style.css', 'app.js', 'favicon.svg']) {
   form.append(name, new Blob([await readFile(new URL(`public/${name}`, root))], {type:'text/plain'}), name);
 }
-for (const name of ['fraunces.woff2', 'figtree.woff2']) {
+for (const name of ['roboto.woff2']) {
   form.append(name, new Blob([await readFile(new URL(`public/fonts/${name}`, root))], {type:'application/octet-stream'}), name);
 }
 const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/workers/scripts/klikkergonomi`, {

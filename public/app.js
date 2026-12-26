@@ -18,7 +18,7 @@ let clicks = 0;
 document.addEventListener('mousedown', event => {
   if (fromTouch(event)) return;
   clicks++;
-  counter.textContent = clicks.toLocaleString('nb-NO');
+  if (counter) counter.textContent = clicks.toLocaleString('nb-NO');
 });
 
 let movement = 0;
@@ -27,7 +27,7 @@ document.addEventListener('mousemove', event => {
   if (fromTouch(event)) return;
   if (last) movement += Math.hypot(event.clientX - last.x, event.clientY - last.y);
   last = {x: event.clientX, y: event.clientY};
-  moved.textContent = formatDistance(movement);
+  if (moved) moved.textContent = formatDistance(movement);
 });
 // Start a new stretch when the pointer comes back, so the jump outside the window is not counted.
 document.addEventListener('mouseleave', () => { last = null; });
@@ -37,5 +37,13 @@ let lastY = window.scrollY;
 window.addEventListener('scroll', () => {
   scrolling += Math.abs(window.scrollY - lastY);
   lastY = window.scrollY;
-  scrolled.textContent = formatDistance(scrolling);
+  if (scrolled) scrolled.textContent = formatDistance(scrolling);
 }, {passive: true});
+
+// The top app bar takes a darker surface once the page is scrolled, as in Material Design 3.
+const bar = document.querySelector('header');
+if (bar) {
+  const mark = () => bar.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', mark, {passive: true});
+  mark();
+}

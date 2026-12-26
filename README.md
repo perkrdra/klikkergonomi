@@ -2,13 +2,17 @@
 
 Norsk nettside om musevaner og en planlagt Windows-app. Ingen rammeverk eller avhengigheter kreves for nettsiden.
 
+## Design
+
+Designet følger Googles Material Design 3. Reglene står i [DESIGN.md](DESIGN.md).
+
 ## Lokalt
 
 Kjør `python3 -m http.server 3000 --directory public` og åpne http://localhost:3000.
 
 ## Hosting
 
-Nettsidens filer ligger i `public/`. `cloudflare/worker.mjs` leverer de tre filene som tekstmoduler med sikkerhetsheadere, og `cloudflare/metadata.json` angir kompatibilitetsdato og observability. Ved API-publisering sendes Worker-filen som JavaScript-modul, og filene fra `public/` som `text/plain`-moduler med sine originale filnavn. Dette krever ingen pakkeavhengigheter.
+Nettsidens filer ligger i `public/`. `cloudflare/worker.mjs` leverer sidens filer som tekstmoduler og skriften som datamodul, med sikkerhetsheadere, og `cloudflare/metadata.json` angir kompatibilitetsdato og observability. Ved API-publisering sendes Worker-filen som JavaScript-modul, og filene fra `public/` som `text/plain`-moduler med sine originale filnavn. Dette krever ingen pakkeavhengigheter.
 
 Cloudflare Worker: `klikkergonomi`. Produksjonsadresse: https://klikkergonomi.perkrdra.workers.dev. GitHub Actions-oppsettet er inkludert; automatisk publisering aktiveres når variablene og tokenet beskrevet nedenfor er lagt inn.
 
