@@ -16,18 +16,40 @@ Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force "$stage\Assets" | Out-Null
 Copy-Item "$PSScriptRoot\dist\Klikkergonomi.exe" $stage
 
-# Draw the logo (lime circle with a dark "+") in the sizes the Store needs.
+# Draw the logo in the sizes the Store needs. It is the same mark as public/favicon.svg, on a 64 x 64 grid:
+# a blue rounded square, two click rings and a white mouse pointer.
 function New-Logo([int]$size, [string]$path) {
   $bmp = New-Object System.Drawing.Bitmap $size, $size
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = 'AntiAlias'
   $g.Clear([System.Drawing.Color]::Transparent)
-  $m = [Math]::Max(1, [int]($size * 0.04))
-  $g.FillEllipse((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(0xd1, 0xff, 0x5a))), $m, $m, $size - 2 * $m, $size - 2 * $m)
-  $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(0x13, 0x25, 0x1f)), ([float]($size * 0.12))
-  $a = $size * 0.27; $b = $size * 0.73; $c = $size / 2
-  $g.DrawLine($pen, [float]$c, [float]$a, [float]$c, [float]$b)
-  $g.DrawLine($pen, [float]$a, [float]$c, [float]$b, [float]$c)
+  [float]$u = $size / 64.0
+  [float]$d = 30 * $u
+  [float]$far = $size - $d
+  $box = New-Object System.Drawing.Drawing2D.GraphicsPath
+  $box.AddArc([float]0, [float]0, $d, $d, [float]180, [float]90)
+  $box.AddArc($far, [float]0, $d, $d, [float]270, [float]90)
+  $box.AddArc($far, $far, $d, $d, [float]0, [float]90)
+  $box.AddArc([float]0, $far, $d, $d, [float]90, [float]90)
+  $box.CloseFigure()
+  $blue = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(0x33, 0x68, 0xA0))
+  $g.FillPath($blue, $box)
+  $g.SetClip($box)
+  $mint = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(230, 0xC8, 0xDF, 0xDB)), ([float](3.5 * $u))
+  $g.DrawEllipse($mint, [float](11 * $u), [float](8 * $u), [float](22 * $u), [float](22 * $u))
+  $sky = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(204, 0x66, 0xA3, 0xBF)), ([float](2.5 * $u))
+  $g.DrawEllipse($sky, [float](5 * $u), [float](2 * $u), [float](34 * $u), [float](34 * $u))
+  $g.ResetClip()
+  $xy = @(22, 19, 22, 47, 29.5, 39.5, 34.3, 50, 38.8, 48, 34, 37.7, 46.5, 37.7)
+  $pointer = New-Object 'System.Drawing.PointF[]' 7
+  for ($i = 0; $i -lt 7; $i++) {
+    $pointer[$i] = New-Object System.Drawing.PointF ([float]($xy[2 * $i] * $u)), ([float]($xy[2 * $i + 1] * $u))
+  }
+  $white = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::White)
+  $g.FillPolygon($white, $pointer)
+  $edge = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(0x22, 0x30, 0x3F)), ([float](1.5 * $u))
+  $edge.LineJoin = 'Round'
+  $g.DrawPolygon($edge, $pointer)
   $g.Dispose(); $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
 }
 New-Logo 50 "$stage\Assets\StoreLogo.png"

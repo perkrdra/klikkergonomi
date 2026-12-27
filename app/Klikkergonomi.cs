@@ -418,7 +418,7 @@ namespace Klikkergonomi
     {
         static readonly Dictionary<bool, Icon> cache = new Dictionary<bool, Icon>();
 
-        // A round icon with a "+", lime when measuring and grey when paused.
+        // The same mark as the website: a white mouse pointer on a blue rounded square, grey when paused.
         public static Icon Tray(bool paused)
         {
             Icon icon;
@@ -428,13 +428,21 @@ namespace Klikkergonomi
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.Clear(Color.Transparent);
-                using (var fill = new SolidBrush(paused ? Color.FromArgb(0x9a, 0xa3, 0x9c) : Color.FromArgb(0xd1, 0xff, 0x5a)))
-                    g.FillEllipse(fill, 1, 1, 30, 30);
-                using (var pen = new Pen(Color.FromArgb(0x13, 0x25, 0x1f), 4f))
+                using (var box = new GraphicsPath())
+                using (var fill = new SolidBrush(paused ? Color.FromArgb(0x78, 0x77, 0x71) : Color.FromArgb(0x33, 0x68, 0xA0)))
                 {
-                    g.DrawLine(pen, 16, 8, 16, 24);
-                    g.DrawLine(pen, 8, 16, 24, 16);
+                    box.AddArc(0f, 0f, 14f, 14f, 180f, 90f);
+                    box.AddArc(17f, 0f, 14f, 14f, 270f, 90f);
+                    box.AddArc(17f, 17f, 14f, 14f, 0f, 90f);
+                    box.AddArc(0f, 17f, 14f, 14f, 90f, 90f);
+                    box.CloseFigure();
+                    g.FillPath(fill, box);
                 }
+                g.FillPolygon(Brushes.White, new[]
+                {
+                    new PointF(8.7f, 6.9f), new PointF(8.7f, 22.5f), new PointF(12.9f, 18.3f), new PointF(15.5f, 24.1f),
+                    new PointF(18.0f, 23.0f), new PointF(15.4f, 17.3f), new PointF(22.3f, 17.3f)
+                });
                 icon = Icon.FromHandle(bmp.GetHicon());
             }
             cache[paused] = icon;
