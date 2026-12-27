@@ -54,7 +54,7 @@ Brødtekst skal ikke være bredere enn 600 px.
 
 ## Komponenter
 
-- **Topplinje:** 64 høy og festet øverst. Den får flaten `surface-container-highest` når siden er scrollet.
+- **Topplinje:** 64 høy og festet øverst. Den får flaten `surface-container-highest` når siden er scrollet. Logoen er klikkikonet fra `public/favicon.svg` i 32 × 32 foran navnet.
 - **Knapper:** 40 høye. Fylt knapp for hovedhandlingen, tonet knapp for den sekundære og tekstknapper i menyen.
 - **Kort:** kort med ramme (`outline-variant`) uten skygge.
 - **Lister:** rader på minst 48, skilt med skillelinjer.
