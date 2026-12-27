@@ -323,10 +323,12 @@ namespace Klikkergonomi
     // The "I dag" window, styled like klikkergonomi.no.
     class DayWindow : Form
     {
-        static readonly Color Ink = Color.FromArgb(0x13, 0x25, 0x1f);
-        static readonly Color Lime = Color.FromArgb(0xd1, 0xff, 0x5a);
-        static readonly Color Soft = Color.FromArgb(0xb9, 0xc6, 0xaa);
-        static readonly Color Line = Color.FromArgb(0x2f, 0x45, 0x3b);
+        // The colours follow DESIGN.md: surface-container, on-surface, primary, on-surface-variant and outline-variant.
+        static readonly Color Paper = Color.FromArgb(0xF2, 0xEF, 0xE7);
+        static readonly Color Ink = Color.FromArgb(0x1C, 0x1C, 0x17);
+        static readonly Color Blue = Color.FromArgb(0x33, 0x68, 0xA0);
+        static readonly Color Soft = Color.FromArgb(0x47, 0x47, 0x41);
+        static readonly Color Line = Color.FromArgb(0xC9, 0xC6, 0xBF);
         static readonly CultureInfo Nb = new CultureInfo("nb-NO");
 
         public event EventHandler PauseClicked;
@@ -338,8 +340,8 @@ namespace Klikkergonomi
         {
             Text = "Klikkergonomi";
             Icon = Icons.Tray(false);
-            BackColor = Ink;
-            ForeColor = Color.FromArgb(0xee, 0xf2, 0xe6);
+            BackColor = Paper;
+            ForeColor = Ink;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
@@ -352,9 +354,9 @@ namespace Klikkergonomi
             status.TextAlign = ContentAlignment.MiddleRight;
             AddRule(60);
 
-            clicks = AddLabel("0", 24, 74, 170, 44, 26f, FontStyle.Bold, Lime);
+            clicks = AddLabel("0", 24, 74, 170, 44, 26f, FontStyle.Bold, Blue);
             AddLabel("klikk", 24, 118, 170, 20, 9.5f, FontStyle.Regular, Soft);
-            meters = AddLabel("0 m", 196, 74, 170, 44, 26f, FontStyle.Bold, Lime);
+            meters = AddLabel("0 m", 196, 74, 170, 44, 26f, FontStyle.Bold, Blue);
             AddLabel("musepekeren har reist", 196, 118, 170, 20, 9.5f, FontStyle.Regular, Soft);
 
             AddLabel("Flest klikk", 24, 160, 200, 20, 9.5f, FontStyle.Regular, Soft);
@@ -370,7 +372,7 @@ namespace Klikkergonomi
             pause = new Button
             {
                 Location = new Point(24, 380), Size = new Size(332, 40),
-                FlatStyle = FlatStyle.Flat, BackColor = Lime, ForeColor = Ink,
+                FlatStyle = FlatStyle.Flat, BackColor = Blue, ForeColor = Color.White,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), Cursor = Cursors.Hand
             };
             pause.FlatAppearance.BorderSize = 0;
