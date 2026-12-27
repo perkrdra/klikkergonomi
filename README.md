@@ -31,6 +31,7 @@ GitHub Actions (`.github/workflows/app.yml`) bygger MSIX-pakken ved hver endring
 Til Microsoft Store: legg Partner Center-verdiene under Product identity inn som repo-variablene
 `MSIX_IDENTITY_NAME`, `MSIX_PUBLISHER` og `MSIX_PUBLISHER_DISPLAY_NAME`, og last opp pakken fra Actions.
 Personvernerklæring: https://klikkergonomi.no/personvern.html. Teknisk side for IT: https://klikkergonomi.no/it.html.
+Tekstene til butikkoppføringen og Microsofts gjennomgang ligger i [app/STORE.md](app/STORE.md).
 
 Usignerte exe-filer kan bli stoppet av Windows (Smart App Control). Store-pakken signeres av Microsoft.
 ## Kontroll og automatisk publisering
